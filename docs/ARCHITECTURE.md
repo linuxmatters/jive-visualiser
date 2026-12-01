@@ -7,7 +7,7 @@
 ## Core Design Principles
 
 ### 1. **Single Binary Distribution**
-Uses [ffmpeg-statigo](https://github.com/linuxmatters/ffmpeg-statigo) with embedded static FFmpeg 8.0 libraries (~100MB per platform). No external FFmpeg installation required. Ships for Linux/macOS on amd64/arm64. Hardware acceleration support for NVENC, QuickSync (WIP), VideoToolbox (WIP), and Vulkan Video.
+Uses [ffmpeg-statigo](https://github.com/linuxmatters/ffmpeg-statigo) with embedded static FFmpeg 8.1 libraries (~100MB per platform). No external FFmpeg installation is required. Ships for Linux (`amd64`, `arm64`), macOS (`amd64`, `arm64`), and Windows (`amd64`). Hardware acceleration supports NVENC, Quick Sync, VA-API, and Vulkan Video on Linux, VideoToolbox on macOS, and Vulkan Video on Windows (with `libx264` software fallback).
 
 **Why ffmpeg-statigo specifically?** Pre-built static libraries with GPL-licensed FFmpeg that includes H.264 (libx264), H.265 (x265), AV1 (rav1e/dav1d), and AAC encoders. Produces YouTube-compatible MP4s out of the box.
 
@@ -72,8 +72,10 @@ Colourspace Conversion (path depends on encoder)
         └─ Semi-planar format for GPU encoder upload
     ↓
 H.264 Encoder (auto-selected)
-    ├─ NVENC (NVIDIA GPU) - hardware accelerated, RGBA input
-    ├─ Quick Sync (Intel iGPU) - hardware accelerated
+    ├─ NVENC (NVIDIA GPU, Linux) - hardware accelerated, RGBA input
+    ├─ Quick Sync (Intel iGPU, Linux) - hardware accelerated
+    ├─ VA-API (AMD/Intel, Linux) - hardware accelerated
+    ├─ Vulkan Video (Linux, Windows) - hardware accelerated
     ├─ VideoToolbox (macOS) - Apple Silicon/Intel
     └─ libx264 (software fallback) - YUV420P input
     ↓
@@ -96,8 +98,10 @@ FFT analysis requires 2048 samples for frequency resolution, but AAC encoder exp
 
 ### Hardware-Accelerated Encoding
 Automatic GPU encoder detection in `encoder/hwaccel.go`:
-- **NVENC** (NVIDIA): Sends RGBA frames directly to GPU—colourspace conversion happens on GPU, not CPU
-- **Quick Sync** (Intel): Hardware-accelerated H.264 encoding via Intel iGPU
+- **NVENC** (NVIDIA, Linux): Sends RGBA frames directly to GPU—colourspace conversion happens on GPU, not CPU
+- **Quick Sync** (Intel, Linux): Hardware-accelerated H.264 encoding via Intel iGPU
+- **VA-API** (AMD/Intel, Linux): Hardware-accelerated H.264 encoding via VA-API
+- **Vulkan Video** (Linux, Windows): Hardware-accelerated H.264 encoding via Vulkan Video; the only hardware H.264 encoder enabled in `ffmpeg-statigo` on Windows
 - **VideoToolbox** (macOS): Apple Silicon and Intel Mac hardware encoding
 - **Software fallback**: Optimised libx264 with `veryfast` preset when no GPU available
 
@@ -157,7 +161,7 @@ internal/config/             → Constants (dimensions, FFT params, colours)
 internal/yuv/                → Shared BT.601 coefficient helpers, ParallelRows, and RowPool
 internal/theme/              → Terminal colour theme
 internal/cli/                → Kong CLI helpers and styled help
-third_party/ffmpeg-statigo/  → Git submodule: FFmpeg 8.0 static bindings
+third_party/ffmpeg-statigo/  → Git submodule: FFmpeg 8.1 static bindings
 ```
 
 ---

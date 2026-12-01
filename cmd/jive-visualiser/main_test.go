@@ -412,7 +412,7 @@ func TestPass2PreviewPayloadDisabled(t *testing.T) {
 }
 
 func TestPass2CurrentOutputFileSize(t *testing.T) {
-	outputFile := t.TempDir() + "/out.mp4"
+	outputFile := filepath.Join(t.TempDir(), "out.mp4")
 	if err := os.WriteFile(outputFile, []byte("12345"), 0o600); err != nil {
 		t.Fatalf("WriteFile: %v", err)
 	}

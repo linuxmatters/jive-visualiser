@@ -2,6 +2,7 @@ package encoder
 
 import (
 	"os"
+	"path/filepath"
 	"reflect"
 	"testing"
 
@@ -365,8 +366,57 @@ func TestInputPixelFormatFollowsRegistryRuntimeFormat(t *testing.T) {
 	}
 }
 
+func TestHWDeviceCandidatesGuardsLinuxDRIPaths(t *testing.T) {
+	tests := []struct {
+		name      string
+		accelType HWAccelType
+		goos      string
+		want      []string
+	}{
+		{
+			name:      "linux QSV probes DRI render nodes",
+			accelType: HWAccelQSV,
+			goos:      "linux",
+			want:      []string{"/dev/dri/renderD128", "/dev/dri/renderD129", ""},
+		},
+		{
+			name:      "windows QSV skips Linux DRI nodes",
+			accelType: HWAccelQSV,
+			goos:      "windows",
+			want:      []string{""},
+		},
+		{
+			name:      "darwin QSV skips Linux DRI nodes",
+			accelType: HWAccelQSV,
+			goos:      "darwin",
+			want:      []string{""},
+		},
+		{
+			name:      "windows Vulkan uses default device",
+			accelType: HWAccelVulkan,
+			goos:      "windows",
+			want:      []string{""},
+		},
+		{
+			name:      "linux Vulkan uses default device",
+			accelType: HWAccelVulkan,
+			goos:      "linux",
+			want:      []string{""},
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			got := hwDeviceCandidates(tc.accelType, tc.goos)
+			if !reflect.DeepEqual(got, tc.want) {
+				t.Fatalf("hwDeviceCandidates(%q, %q) = %v, want %v", tc.accelType, tc.goos, got, tc.want)
+			}
+		})
+	}
+}
+
 func TestEncoderCloseIsDoubleCloseSafe(t *testing.T) {
-	outputPath := t.TempDir() + "/double-close.mp4"
+	outputPath := filepath.Join(t.TempDir(), "double-close.mp4")
 	config := Config{
 		OutputPath: outputPath,
 		Width:      64,
@@ -401,7 +451,7 @@ func TestEncoderCloseIsDoubleCloseSafe(t *testing.T) {
 }
 
 func TestEncoderFlushAudioEncoderWritesPartialFrame(t *testing.T) {
-	outputPath := t.TempDir() + "/audio-flush.mp4"
+	outputPath := filepath.Join(t.TempDir(), "audio-flush.mp4")
 	config := Config{
 		OutputPath:    outputPath,
 		Width:         64,
@@ -459,7 +509,7 @@ func TestEncoderFlushAudioEncoderWritesPartialFrame(t *testing.T) {
 }
 
 func TestEncoderUnknownHardwareFallsBackToSoftwareMetadata(t *testing.T) {
-	outputPath := t.TempDir() + "/unknown-hardware-fallback.mp4"
+	outputPath := filepath.Join(t.TempDir(), "unknown-hardware-fallback.mp4")
 	config := Config{
 		OutputPath: outputPath,
 		Width:      64,
@@ -505,7 +555,7 @@ func makeOpaqueRGBAFrame(width, height int, red, green, blue byte) []byte {
 
 // TestEncoderPOC is a proof-of-concept test that encodes a single black frame via RGBA path
 func TestEncoderPOC(t *testing.T) {
-	outputPath := t.TempDir() + "/poc-video.mp4"
+	outputPath := filepath.Join(t.TempDir(), "poc-video.mp4")
 
 	config := Config{
 		OutputPath: outputPath,
@@ -561,7 +611,7 @@ func TestEncoderPOC(t *testing.T) {
 
 // TestEncoderRGBA tests the RGBA frame writing path
 func TestEncoderRGBA(t *testing.T) {
-	outputPath := t.TempDir() + "/poc-rgba-video.mp4"
+	outputPath := filepath.Join(t.TempDir(), "poc-rgba-video.mp4")
 
 	config := Config{
 		OutputPath: outputPath,
