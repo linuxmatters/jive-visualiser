@@ -47,15 +47,20 @@ const (
 )
 
 type hwEncoderPriority struct {
-	linux  int
-	darwin int
+	linux   int
+	darwin  int
+	windows int
 }
 
 func (p hwEncoderPriority) forGOOS(goos string) int {
-	if goos == "darwin" {
+	switch goos {
+	case "darwin":
 		return p.darwin
+	case "windows":
+		return p.windows
+	default:
+		return p.linux
 	}
-	return p.linux
 }
 
 type hwEncoderRegistryEntry struct {
@@ -99,7 +104,7 @@ var hwEncoderRegistry = []hwEncoderRegistryEntry{
 		accelType:          HWAccelNone,
 		deviceType:         ffmpeg.AVHWDeviceTypeNone,
 		description:        "Software encoding",
-		priority:           hwEncoderPriority{linux: 100, darwin: 100},
+		priority:           hwEncoderPriority{linux: 100, darwin: 100, windows: 100},
 		probePixelFormat:   ffmpeg.AVPixFmtYuv420P,
 		runtimePixelFormat: ffmpeg.AVPixFmtYuv420P,
 		optionPolicy:       hwEncoderOptionsNone,
@@ -147,7 +152,7 @@ var hwEncoderRegistry = []hwEncoderRegistryEntry{
 		accelType:          HWAccelVulkan,
 		deviceType:         ffmpeg.AVHWDeviceTypeVulkan,
 		description:        "Vulkan Video",
-		priority:           hwEncoderPriority{linux: 40},
+		priority:           hwEncoderPriority{linux: 40, windows: 10},
 		probePixelFormat:   ffmpeg.AVPixFmtVulkan,
 		runtimePixelFormat: ffmpeg.AVPixFmtVulkan,
 		optionPolicy:       hwEncoderOptionsVulkan,
@@ -243,16 +248,24 @@ func suppressHWProbeLogging() func() {
 	oldLevel, _ := ffmpeg.AVLogGetLevel()
 	ffmpeg.AVLogSetLevel(ffmpeg.AVLogQuiet)
 
-	// Save and silence libva logs (VA-API has its own logging separate from FFmpeg)
-	oldLibvaLevel := os.Getenv("LIBVA_MESSAGING_LEVEL")
-	os.Setenv("LIBVA_MESSAGING_LEVEL", "0")
+	// Save and silence libva logs on Linux (VA-API has its own logging separate from FFmpeg)
+	var restoreLibva func()
+	if runtime.GOOS == "linux" {
+		oldLibvaLevel, hadLibvaLevel := os.LookupEnv("LIBVA_MESSAGING_LEVEL")
+		_ = os.Setenv("LIBVA_MESSAGING_LEVEL", "0")
+		restoreLibva = func() {
+			if hadLibvaLevel {
+				_ = os.Setenv("LIBVA_MESSAGING_LEVEL", oldLibvaLevel)
+			} else {
+				_ = os.Unsetenv("LIBVA_MESSAGING_LEVEL")
+			}
+		}
+	}
 
 	return func() {
 		ffmpeg.AVLogSetLevel(oldLevel)
-		if oldLibvaLevel == "" {
-			os.Unsetenv("LIBVA_MESSAGING_LEVEL")
-		} else {
-			os.Setenv("LIBVA_MESSAGING_LEVEL", oldLibvaLevel)
+		if restoreLibva != nil {
+			restoreLibva()
 		}
 	}
 }

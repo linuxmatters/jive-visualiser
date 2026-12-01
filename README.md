@@ -31,7 +31,7 @@ Your podcast audio deserves more than a static image on YouTube. Jive Visualiser
   - 🔬 **FFT-based analysis**: 2048-point Hanning window, linear frequency binning, and log-scaled amplitude.
   - ✨ **Spring-driven bar dynamics**: bars snap up immediately and spring back down with harmonica peak-hold.
 - 🚀 **Streaming pipeline**: parallel RGB-to-YUV conversion with automatic GPU acceleration (NVENC, Vulkan, VA-API, QuickSync, VideoToolbox).
-- 📦 **Single binary**: no Python and no separate FFmpeg installation required on Linux (`amd64`, `arm64`) or macOS (`x86_64`, Apple Silicon).
+- 📦 **Single binary**: no Python and no separate FFmpeg installation required on Linux (`amd64`, `arm64`), macOS (`x86_64`, Apple Silicon), or Windows (`amd64`).
 
 <!-- tailor:social-stats:start -->
 <p align="center">
@@ -41,7 +41,7 @@ Your podcast audio deserves more than a static image on YouTube. Jive Visualiser
 
 ## Install
 
-First-party signed package repositories are published for Linux and macOS through [wimpys.world](https://wimpys.world/). Choose your platform below for setup instructions and automatic updates.
+First-party signed package repositories are published for Linux, macOS, and Windows through [wimpys.world](https://wimpys.world/). Choose your platform below for setup instructions and automatic updates.
 
 <!-- tailor:social-packages:start -->
 <p align="center">
@@ -50,16 +50,17 @@ First-party signed package repositories are published for Linux and macOS throug
   <a href="https://pkg.wimpys.world/#jive-visualiser"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/linuxmatters/jive-visualiser/social-assets/pkg-pkg-dark.svg"><img src="https://raw.githubusercontent.com/linuxmatters/jive-visualiser/social-assets/pkg-pkg-light.svg" alt="Arch Linux"></picture></a>
   <br>
   <a href="https://brew.wimpys.world/#jive-visualiser"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/linuxmatters/jive-visualiser/social-assets/pkg-brew-dark.svg"><img src="https://raw.githubusercontent.com/linuxmatters/jive-visualiser/social-assets/pkg-brew-light.svg" alt="macOS (Homebrew)"></picture></a>
+  <a href="https://scoop.wimpys.world/#jive-visualiser"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/linuxmatters/jive-visualiser/social-assets/pkg-scoop-dark.svg"><img src="https://raw.githubusercontent.com/linuxmatters/jive-visualiser/social-assets/pkg-scoop-light.svg" alt="Windows (Scoop)"></picture></a>
   <a href="https://nix.wimpys.world/#jive-visualiser"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/linuxmatters/jive-visualiser/social-assets/pkg-nix-dark.svg"><img src="https://raw.githubusercontent.com/linuxmatters/jive-visualiser/social-assets/pkg-nix-light.svg" alt="Nix and NixOS"></picture></a>
 </p>
 <!-- tailor:social-packages:end -->
 
-The Linux packages need glibc 2.38 or later, for example Ubuntu 24.04, Debian 13, or Fedora 39.
+The Linux packages and binaries need glibc 2.39 or later, for example Ubuntu 24.04, Debian 13, or Fedora 40.
 
 <details>
 <summary><strong>Any platform (<code>bin</code>)</strong> - install and update the release binary directly</summary>
 
-[bin](https://github.com/marcosnils/bin) installs and updates the release binary on Linux and macOS:
+[bin](https://github.com/marcosnils/bin) installs and updates the release binary:
 
 ```shell
 bin install github.com/linuxmatters/jive-visualiser

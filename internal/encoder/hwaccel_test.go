@@ -104,6 +104,66 @@ func TestSelectBestAvailableEncoderFromRegistryUsesPriority(t *testing.T) {
 	}
 }
 
+func TestHardwareEncoderRegistryForOS(t *testing.T) {
+	tests := []struct {
+		goos string
+		want []HWAccelType
+	}{
+		{
+			goos: "linux",
+			want: []HWAccelType{HWAccelNVENC, HWAccelQSV, HWAccelVAAPI, HWAccelVulkan},
+		},
+		{
+			goos: "darwin",
+			want: []HWAccelType{HWAccelVideoToolbox},
+		},
+		{
+			goos: "windows",
+			want: []HWAccelType{HWAccelVulkan},
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.goos, func(t *testing.T) {
+			entries := hardwareEncoderRegistryForOS(tc.goos)
+			got := make([]HWAccelType, len(entries))
+			for i, entry := range entries {
+				got[i] = entry.accelType
+			}
+			if !reflect.DeepEqual(got, tc.want) {
+				t.Fatalf("hardwareEncoderRegistryForOS(%q) = %v, want %v", tc.goos, got, tc.want)
+			}
+		})
+	}
+}
+
+func TestSelectBestAvailableEncoderFromRegistryWindows(t *testing.T) {
+	encoders := []HWEncoder{
+		{Name: "h264_nvenc", Type: HWAccelNVENC, Available: true},
+		{Name: "h264_qsv", Type: HWAccelQSV, Available: true},
+		{Name: "h264_vaapi", Type: HWAccelVAAPI, Available: true},
+		{Name: "h264_vulkan", Type: HWAccelVulkan, Available: true},
+	}
+
+	got := selectBestAvailableEncoderFromRegistry(encoders, "windows")
+	if got == nil {
+		t.Fatal("expected Vulkan encoder from Windows priority list")
+	}
+	if got.Type != HWAccelVulkan {
+		t.Fatalf("selected %q, want %q", got.Type, HWAccelVulkan)
+	}
+
+	unavailable := []HWEncoder{
+		{Name: "h264_nvenc", Type: HWAccelNVENC, Available: true},
+		{Name: "h264_qsv", Type: HWAccelQSV, Available: true},
+		{Name: "h264_vaapi", Type: HWAccelVAAPI, Available: true},
+		{Name: "h264_vulkan", Type: HWAccelVulkan, Available: false},
+	}
+	if got := selectBestAvailableEncoderFromRegistry(unavailable, "windows"); got != nil {
+		t.Fatalf("expected nil on Windows when Vulkan is unavailable, got %q", got.Name)
+	}
+}
+
 func TestSelectBestEncoderFromExplicitSemantics(t *testing.T) {
 	encoders := []HWEncoder{
 		{Name: "h264_nvenc", Type: HWAccelNVENC, Available: false},

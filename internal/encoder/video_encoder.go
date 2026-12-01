@@ -3,6 +3,7 @@ package encoder
 import (
 	"errors"
 	"fmt"
+	"runtime"
 	"unsafe"
 
 	ffmpeg "github.com/linuxmatters/ffmpeg-statigo"
@@ -143,13 +144,15 @@ func softwareVideoCodec() (*ffmpeg.AVCodec, error) {
 	return codec, nil
 }
 
-func (v *videoEncoder) createHWDeviceContext() bool {
-	if v.hwEncoder.Type != HWAccelQSV {
-		ret, err := ffmpeg.AVHWDeviceCtxCreate(&v.hwDeviceCtx, v.hwEncoder.DeviceType, nil, nil, 0)
-		return err == nil && ret >= 0
+func hwDeviceCandidates(accelType HWAccelType, goos string) []string {
+	if accelType == HWAccelQSV && goos == "linux" {
+		return []string{"/dev/dri/renderD128", "/dev/dri/renderD129", ""}
 	}
+	return []string{""}
+}
 
-	for _, device := range []string{"/dev/dri/renderD128", "/dev/dri/renderD129", ""} {
+func (v *videoEncoder) createHWDeviceContext() bool {
+	for _, device := range hwDeviceCandidates(v.hwEncoder.Type, runtime.GOOS) {
 		var deviceCStr *ffmpeg.CStr
 		if device != "" {
 			deviceCStr = ffmpeg.ToCStr(device)
