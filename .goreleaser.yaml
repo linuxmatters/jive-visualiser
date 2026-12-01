@@ -45,6 +45,8 @@ builds:
     targets:
       - windows_amd64_v1
     skip: '{{ ne (index .Env "TARGET") "windows_amd64" }}'
+    ldflags:
+      - '-s -w -X main.version={{ .Version }} -extldflags "-static -static-libgcc -static-libstdc++"'
 
 archives:
   - id: bare
