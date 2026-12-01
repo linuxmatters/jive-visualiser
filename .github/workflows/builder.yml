@@ -287,6 +287,13 @@ jobs:
               cp "${path//\\//}" "artifacts/${name}"
             done
           ls -l artifacts
+      - name: Smoke test Windows binary
+        if: matrix.os == 'windows'
+        shell: pwsh
+        run: |
+          $env:PATH = 'C:\Windows\System32;C:\Windows'
+          & .\artifacts\jive-visualiser-windows-amd64.exe --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Upload artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
