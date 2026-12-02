@@ -125,6 +125,48 @@ bench-encoders: build
     echo ""
     echo "Results saved to testdata/bench-encoders.md"
 
+# Record demo animation (pages/demo.webp) and still frame (pages/demo-still.png)
+record: build fetch-testdata
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    tmpdir="$(mktemp -d)"
+    trap 'rm -rf "$tmpdir" testdata/LMP69.mp4 testdata/LMP69.png' EXIT
+
+    tape="just/project/demo.tape"
+    ntrecord validate "$tape"
+
+    run_tape="${tmpdir}/demo.tape"
+    sed "s|^Output .*|Output ${tmpdir}/demo.mp4|" "$tape" > "$run_tape"
+
+    ntrecord -mode realtime "$run_tape"
+
+    ffmpeg -y -v warning \
+        -i "${tmpdir}/demo.mp4" \
+        -vf "fps=8" \
+        -c:v libwebp_anim \
+        -compression_level 6 \
+        -q:v 70 \
+        -preset text \
+        -loop 0 \
+        pages/demo.webp
+
+    oxipng -o 4 --strip safe --quiet pages/demo-still.png
+
+    max_bytes=524288
+    webp_bytes="$(wc -c < pages/demo.webp | tr -d ' ')"
+    still_bytes="$(wc -c < pages/demo-still.png | tr -d ' ')"
+    webp_dims="$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x pages/demo.webp)"
+    still_dims="$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x pages/demo-still.png)"
+
+    echo "pages/demo.webp: ${webp_dims}, ${webp_bytes} bytes"
+    echo "pages/demo-still.png: ${still_dims}, ${still_bytes} bytes"
+
+    if [ "$webp_bytes" -gt "$max_bytes" ]; then
+        echo "Error: pages/demo.webp (${webp_bytes} bytes) exceeds ${max_bytes} bytes (512 KiB) limit" >&2
+        exit 1
+    fi
+
 # Show current version (from git tags or "dev" if no tags)
 version:
     @git describe --tags --always --dirty 2>/dev/null || echo "dev"
@@ -180,8 +222,142 @@ release VERSION:
     echo "  - Generate changelog from commits"
     echo "  - Create GitHub release with downloadable assets"
 
+# Fetch and verify audio test fixtures from R2
+fetch-testdata:
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    base_url="https://jive-testdata.wimpys.world/jive-visualiser"
+    manifest="just/project/testdata.sha256"
+
+    sha256_file() {
+        if command -v sha256sum >/dev/null 2>&1; then
+            sha256sum "$1" | awk '{print $1}'
+        elif command -v shasum >/dev/null 2>&1; then
+            shasum -a 256 "$1" | awk '{print $1}'
+        else
+            echo "Error: neither sha256sum nor shasum found" >&2
+            exit 1
+        fi
+    }
+
+    mkdir -p testdata
+
+    downloaded=0
+    verified=0
+
+    while read -r expected path || [ -n "${expected:-}" ]; do
+        [ -z "${expected:-}" ] && continue
+
+        if [ -f "$path" ] && [ "$(sha256_file "$path")" = "$expected" ]; then
+            verified=$((verified + 1))
+            continue
+        fi
+
+        tmp="${path}.tmp"
+        url="${base_url}/$(basename "$path")"
+        echo "Downloading ${path}..."
+        if ! curl -fsSL "$url" -o "$tmp"; then
+            rm -f "$tmp"
+            echo "Error: failed to download ${url}" >&2
+            exit 1
+        fi
+
+        actual="$(sha256_file "$tmp")"
+        if [ "$actual" != "$expected" ]; then
+            rm -f "$tmp"
+            echo "Error: SHA-256 mismatch for ${path} (expected ${expected}, got ${actual})" >&2
+            exit 1
+        fi
+
+        mv "$tmp" "$path"
+        downloaded=$((downloaded + 1))
+        verified=$((verified + 1))
+    done < "$manifest"
+
+    echo "Test fixtures ready: ${downloaded} downloaded, ${verified} verified"
+
+# Run end-to-end integration tests across audio formats and encoders
+integrationtest: build fetch-testdata
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    tmpdir="$(mktemp -d)"
+    trap 'rm -rf "$tmpdir"' EXIT
+
+    echo "Probing hardware encoders..."
+    ./jive-visualiser --probe
+
+    verify_mp4() {
+        local label="$1"
+        local out="$2"
+
+        if [ ! -s "$out" ]; then
+            echo "FAIL: ${label} produced an empty or missing file (${out})" >&2
+            exit 1
+        fi
+
+        local v_codec v_width v_height v_fps a_codec dur dur_ok
+        v_codec="$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of default=noprint_wrappers=1:nokey=1 "$out")"
+        v_width="$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of default=noprint_wrappers=1:nokey=1 "$out")"
+        v_height="$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of default=noprint_wrappers=1:nokey=1 "$out")"
+        v_fps="$(ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of default=noprint_wrappers=1:nokey=1 "$out")"
+        a_codec="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of default=noprint_wrappers=1:nokey=1 "$out")"
+        dur="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$out")"
+
+        if [ "$v_codec" != "h264" ] || [ "${v_width}x${v_height}" != "1280x720" ] || [ "$v_fps" != "30/1" ]; then
+            echo "FAIL: ${label} video stream mismatch (got ${v_codec} ${v_width}x${v_height} @ ${v_fps})" >&2
+            exit 1
+        fi
+
+        if [ "$a_codec" != "aac" ]; then
+            echo "FAIL: ${label} audio codec mismatch (expected aac, got ${a_codec})" >&2
+            exit 1
+        fi
+
+        if ! printf '%s\n' "$dur" | grep -qE '^[0-9]+(\.[0-9]+)?$'; then
+            echo "FAIL: ${label} invalid container duration (${dur})" >&2
+            exit 1
+        fi
+
+        dur_ok="$(awk -v d="$dur" 'BEGIN { print (d >= 26 && d <= 29) ? "1" : "0" }')"
+        if [ "$dur_ok" != "1" ]; then
+            echo "FAIL: ${label} duration out of range (expected 26-29s, got ${dur}s)" >&2
+            exit 1
+        fi
+
+        echo "PASS: ${label} (${v_codec} ${v_width}x${v_height} @ ${v_fps}, ${a_codec}, ${dur}s)"
+    }
+
+    run_case() {
+        local label="$1"
+        local input="$2"
+        local encoder="$3"
+        local out="${tmpdir}/${label}.mp4"
+
+        ./jive-visualiser --no-preview --encoder="$encoder" "$input" "$out"
+        verify_mp4 "$label" "$out"
+    }
+
+    fixtures=(
+        "testdata/LMP0.mp3"
+        "testdata/LMP0-stereo.mp3"
+        "testdata/LMP0.flac"
+        "testdata/LMP0-stereo.flac"
+        "testdata/LMP0.wav"
+        "testdata/LMP0-stereo.wav"
+        "testdata/LMP0-96k.wav"
+    )
+
+    for input in "${fixtures[@]}"; do
+        name="$(basename "$input")"
+        run_case "${name%.*}-${name##*.}-auto" "$input" "auto"
+    done
+
+    run_case "LMP0-wav-software" "testdata/LMP0.wav" "software"
+
 # Test encoder
-test-encoder: build
+test-encoder: build fetch-testdata
     #!/usr/bin/env bash
     if [ ! -f testdata/LMP0-stereo.mp3 ]; then
       ffmpeg -i testdata/LMP0.mp3 -ac 2 testdata/LMP0-stereo.mp3

@@ -8,9 +8,11 @@
 
 - Build binary: `just build` (includes version from git tags)
 - Run all tests: `just test`
+- Fetch R2 test fixtures: `just fetch-testdata`
+- Run integration tests: `just integrationtest`
 - Test encoding with multiple formats: `just test-encoder` (mp3/flac/wav, mono/stereo)
 - Benchmark RGB→YUV conversion: `just bench-yuv`
-- Record demo tape: `just vhs`
+- Record demo animation: `just record`
 
 ## Architecture (2-Pass Streaming)
 
@@ -71,7 +73,7 @@
 
 ## Testing Instructions
 
-- Test audio files in `testdata/` (LMP0.mp3, LMP0.wav, LMP0.flac variants)
+- `testdata/LMP0.mp3` is tracked for unit tests; remaining audio fixtures (`LMP0` variants and `LMP69s.flac`) are fetched from R2 via `just fetch-testdata`
 - Throwaway test code goes in `testdata/`
 - Benchmark tests: `*_bench_test.go` files
 
