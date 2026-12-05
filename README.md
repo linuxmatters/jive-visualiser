@@ -18,20 +18,15 @@
 </p>
 <!-- tailor:social-community:end -->
 
-Jive Visualiser transforms WAV, MP3, or FLAC podcast audio into 720p visualiser videos with spring-driven real-time audio frequency bars. Formerly known as Jivefire. Website: [linuxmatters.sh/jive/visualiser](https://linuxmatters.sh/jive/visualiser/).
-
-Your podcast audio deserves more than a static image on YouTube. Jive Visualiser turns recordings into discrete frequency bars that breathe with your dialogue, rise with your laughter, and groove through every frequency.
+Jive Visualiser turns WAV, MP3, or FLAC podcast audio into 1280x720, 30 fps H.264/AAC MP4 videos with spring-driven frequency bars and a matching YouTube thumbnail. Formerly known as Jivefire.
 
 ## Features
 
-- 🖼️ **Thumbnail generator**: YouTube-style PNG with your title, saved alongside the video.
-- 🎬 **1280×720 at 30 fps**: H.264/AAC YouTube-ready MP4, no questions asked.
-  - 🎚️ **64 discrete frequency bars**: crisp bars rather than a smeared spectrum.
-  - 🪞 **Symmetric mirroring**: mirrored above and below centre to double the visual impact.
-  - 🔬 **FFT-based analysis**: 2048-point Hanning window, linear frequency binning, and log-scaled amplitude.
-  - ✨ **Spring-driven bar dynamics**: bars snap up immediately and spring back down with harmonica peak-hold.
-- 🚀 **Streaming pipeline**: parallel RGB-to-YUV conversion with automatic GPU acceleration (NVENC, Vulkan, VA-API, QuickSync, VideoToolbox).
-- 📦 **Single binary**: no Python and no separate FFmpeg installation required on Linux (`amd64`, `arm64`), macOS (`x86_64`, Apple Silicon), or Windows (`amd64`).
+- **YouTube-ready 720p MP4**: exports 1280x720, 30 fps H.264/AAC video with 64 mirrored, spring-driven frequency bars.
+- **Automatic PNG thumbnail**: generates a matching 1280x720 thumbnail alongside the video with your title and optional episode number.
+- **Custom branding**: override bar and text colours with hex values, or supply custom 1280x720 PNG background and thumbnail artwork.
+- **Automatic GPU acceleration**: probes and selects NVENC, Quick Sync, VA-API, Vulkan Video, or VideoToolbox, falling back to `libx264` when no hardware encoder is available.
+- **Single binary**: ships with FFmpeg statically linked for Linux (`amd64`, `arm64`), macOS (`x86_64`, Apple Silicon), and Windows (`amd64`), with no Python or separate FFmpeg install required.
 
 <!-- tailor:social-stats:start -->
 <p align="center">
@@ -100,7 +95,7 @@ jive-visualiser --title="Linux Matters" input.wav output.mp4
 </p>
 <!-- tailor:social-demo:end -->
 
-`--episode` is optional. Omitting it suppresses the episode number overlay completely, which suits archive or bonus audio with no episode number. Passing `--episode=0` still renders `00` on-screen (single-digit values are zero-padded, so `5` renders as `05`).
+See the [Usage and CLI reference](https://github.com/linuxmatters/jive-visualiser/wiki/Usage-and-CLI-Reference) for all flags, episode number formatting, and hardware encoder options.
 
 ### Example
 
@@ -110,37 +105,26 @@ jive-visualiser --title="Linux Matters" input.wav output.mp4
   </a>
 </div>
 
-## Build
+## Documentation
 
-Jive Visualiser uses [FFmpeg statigo](https://github.com/linuxmatters/ffmpeg-statigo) for FFmpeg static bindings.
+### Users
 
-```bash
-# Setup or update ffmpeg-statigo submodule and library
-just setup
+- [Usage and CLI reference](https://github.com/linuxmatters/jive-visualiser/wiki/Usage-and-CLI-Reference) - Command synopsis, flags, episode number formatting, output files, and examples.
+- [Visual customisation](https://github.com/linuxmatters/jive-visualiser/wiki/Visual-Customisation) - Default colours, hex overrides, custom PNG backgrounds, and video and thumbnail layouts.
+- [Hardware acceleration and NixOS](https://github.com/linuxmatters/jive-visualiser/wiki/Hardware-Acceleration-and-NixOS) - GPU encoder priority per platform, hardware probing, Linux glibc requirements, and the NixOS driver wrapper.
 
-# Build and test
-just build        # Build managed binaries, then the versioned root binary
-just test         # Run full vet and tests with console coverage
-just lint         # Check modules, formatting, source, vulnerabilities and workflows
-just lint correct # Explicitly tidy modules and format source
-just test-encoder # Run the separate audio/video checks
-```
+### Contributors
 
-Go tooling uses Tailor with CGO enabled. `just setup` is explicit. It can update Git configuration, submodules, archives and the index, and use the network. Quality commands never run setup.
+- [Development and testing](https://github.com/linuxmatters/jive-visualiser/wiki/Development-and-Testing) - Local setup, build and lint commands, test fixtures, benchmarks, and Nix devShell notes.
+- [Architecture](https://github.com/linuxmatters/jive-visualiser/wiki/Architecture) - Two-pass streaming pipeline, Fast Fourier Transform (FFT) analysis, RGBA rendering, and FFmpeg encoding.
 
-The existing `.golangci.yml` remains the project policy. `just/project/build.sh` retains version injection and the root binary. Benchmarks and `test-encoder` remain separate commands. `just release x.y.z` retains unprefixed release tags.
+## Built for Linux Matters
 
-Review the generated `nix/` files before staging them. Git-backed flakes exclude untracked files. The shell watches Nix package and hook files, but reload remains manual.
+Jive Visualiser is part of the [Linux Matters](https://linuxmatters.sh/) Jive podcast production toolchain:
 
-On NixOS, graphics hooks retain application libraries before host libraries without duplicate paths. They preserve explicit `ONEVPL_SEARCH_PATH`, `LIBVA_DRIVERS_PATH` and `VK_DRIVER_FILES` values, including empty values. Set `TAILOR_NIXOS_DRIVERS=0` to disable driver hooks. GPU detection no longer runs in the shell. Set `LIBVA_DRIVER_NAME` explicitly when driver selection is necessary. For Intel, use `iHD` and include the Intel package's `lib/dri` directory in `LIBVA_DRIVERS_PATH` when host drivers do not provide it.
-
-## Why Jive Visualiser?
-
-FFmpeg's audio visualisation filters (`showfreqs`, `showspectrum`) render continuous frequency spectra, not discrete bars. No amount of FFmpeg filter chain tuning achieves the discrete 64-bar aesthetic required for Linux Matters branding. Jive Visualiser does the FFT analysis and bar rendering in Go, then pipes frames to FFmpeg for encoding.
-
-**Why Go over Python?** The original `djfun/audio-visualizer-python` tool is a moribund Qt5 GUI with significant tech debt. For our podcast production needs we wanted multi-architecture tools that integrate into automation pipelines.
-
-The Jive Visualiser architecture is documented in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+- [jive-encoder](https://github.com/linuxmatters/jive-encoder) - Podcast audio encoding in the Linux Matters Jive toolchain.
+- [jive-vocals](https://github.com/linuxmatters/jive-vocals) - Vocal audio processing in the Linux Matters Jive toolchain.
+- [ffmpeg-statigo](https://github.com/linuxmatters/ffmpeg-statigo) - Static FFmpeg bindings for Go that power audio decoding and H.264/AAC encoding in Jive Visualiser.
 
 <!-- tailor:social-stars:start -->
 <p align="center">
