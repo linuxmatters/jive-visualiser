@@ -1,1 +1,414 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="210" viewBox="0 0 840 210" role="img" aria-label="Jive Visualiser"><title>Jive Visualiser</title><defs><clipPath id="hero-clip"><rect x="0.5" y="0.5" width="839" height="209" rx="14"/></clipPath><linearGradient id="hero-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ffffff"/></linearGradient><linearGradient id="hero-aurora" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C81E1E" stop-opacity="0.13"/><stop offset="100%" stop-color="#A40000" stop-opacity="0"/></linearGradient><linearGradient id="hero-aurora-soft" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A40000" stop-opacity="0.07"/><stop offset="100%" stop-color="#A40000" stop-opacity="0"/></linearGradient><linearGradient id="hero-top-taper" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#feb81e" stop-opacity="0"/><stop offset="8%" stop-color="#feb81e" stop-opacity="0.55"/><stop offset="92%" stop-color="#feb81e" stop-opacity="0.55"/><stop offset="100%" stop-color="#feb81e" stop-opacity="0"/></linearGradient><linearGradient id="hero-glint" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#feb81e" stop-opacity="0"/><stop offset="50%" stop-color="#feb81e" stop-opacity="0.9"/><stop offset="100%" stop-color="#feb81e" stop-opacity="0"/></linearGradient></defs><style>.h-title{font-family:'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-size:30px;font-weight:700;fill:#2d3138;letter-spacing:-0.02em}.h-tag{font-family:'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-size:15.5px;font-weight:400;fill:#373c44}.h-foot{font-family:'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;font-size:12.5px;font-weight:500;fill:#646b79}@keyframes wave-flow-left{from{transform:translateX(0)}to{transform:translateX(-840px)}}@keyframes wave-flow-right{from{transform:translateX(-840px)}to{transform:translateX(0)}}@keyframes wave-bob-a{from{transform:translateY(-4px)}to{transform:translateY(4px)}}@keyframes wave-bob-b{from{transform:translateY(5px)}to{transform:translateY(-5px)}}@keyframes hero-glint-move{0%{transform:translateX(-260px);opacity:0}2%{opacity:1}12%{opacity:1}14%,100%{transform:translateX(900px);opacity:0}}.wave-a{animation:wave-flow-left 19s linear infinite}.wave-b{animation:wave-flow-right 29s linear infinite}.wave-bob-a{animation:wave-bob-a 7.3s ease-in-out infinite alternate}.wave-bob-b{animation:wave-bob-b 11.1s ease-in-out infinite alternate}.glint{opacity:0;animation:hero-glint-move 19.3s ease-in-out -15.3s infinite}@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style><g clip-path="url(#hero-clip)"><rect x="0" y="0" width="840" height="210" fill="url(#hero-bg)"/><g class="wave-bob-b"><path class="wave-b" d="M 0 164 C 47 164 93 132 140 132 C 187 132 233 164 280 164 C 327 164 373 132 420 132 C 467 132 513 164 560 164 C 607 164 653 132 700 132 C 747 132 793 164 840 164 C 887 164 933 132 980 132 C 1027 132 1073 164 1120 164 C 1167 164 1213 132 1260 132 C 1307 132 1353 164 1400 164 C 1447 164 1493 132 1540 132 C 1587 132 1633 164 1680 164 L 1680 220 L 0 220 Z" fill="url(#hero-aurora-soft)"/></g><g class="wave-bob-a"><path class="wave-a" d="M 0 160 C 70 160 140 124 210 124 C 280 124 350 160 420 160 C 490 160 560 124 630 124 C 700 124 770 160 840 160 C 910 160 980 124 1050 124 C 1120 124 1190 160 1260 160 C 1330 160 1400 124 1470 124 C 1540 124 1610 160 1680 160 L 1680 220 L 0 220 Z" fill="url(#hero-aurora)"/></g><path d="M 1 14 A 13 13 0 0 1 14 1 L 826 1 A 13 13 0 0 1 839 14" fill="none" stroke="url(#hero-top-taper)" stroke-width="2.5"/><rect class="glint" x="0" y="0" width="220" height="3" fill="url(#hero-glint)"/><g transform="translate(36, 46)"><svg width="72" height="72" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="i92658ad0-jvis-title"><title id="i92658ad0-jvis-title">jive-visualiser</title><rect x="2" y="2" width="60" height="60" rx="14" fill="#240E0B" stroke="#522119" stroke-width="1.5"/><g id="i92658ad0-tier-crimson" fill="#C81E1E"><rect x="10" y="45" width="7" height="6" rx="1.6"/><rect x="19.2" y="45" width="7" height="6" rx="1.6"/><rect x="28.5" y="45" width="7" height="6" rx="1.6"/><rect x="37.8" y="45" width="7" height="6" rx="1.6"/><rect x="47" y="45" width="7" height="6" rx="1.6"/></g><g id="i92658ad0-tier-red-orange" fill="#FF4500"><rect x="10" y="37" width="7" height="6" rx="1.6"/><rect x="19.2" y="37" width="7" height="6" rx="1.6"/><rect x="28.5" y="37" width="7" height="6" rx="1.6"/><rect x="37.8" y="37" width="7" height="6" rx="1.6"/><rect x="47" y="37" width="7" height="6" rx="1.6"/></g><g id="i92658ad0-tier-orange" fill="#FF8C00"><rect x="19.2" y="29" width="7" height="6" rx="1.6"/><rect x="28.5" y="29" width="7" height="6" rx="1.6"/><rect x="37.8" y="29" width="7" height="6" rx="1.6"/></g><g id="i92658ad0-tier-gold" fill="#FFA800"><rect x="19.2" y="21" width="7" height="6" rx="1.6"/><rect x="28.5" y="21" width="7" height="6" rx="1.6"/></g><g id="i92658ad0-peak-caps" fill="#FFD700"><rect x="10" y="30.5" width="7" height="3.2" rx="1.4"/><rect x="19.2" y="14.5" width="7" height="3.2" rx="1.4"/><rect x="28.5" y="11" width="7" height="3.2" rx="1.4"/><rect x="37.8" y="22.5" width="7" height="3.2" rx="1.4"/><rect x="47" y="30.5" width="7" height="3.2" rx="1.4"/></g></svg></g><text x="128" y="76" class="h-title">Jive Visualiser</text><text x="128" y="104" class="h-tag">Spin your podcast .wav into a groovy MP4 visualiser with</text><text x="128" y="126" class="h-tag">spring-driven real-time audio frequencies</text><text x="36" y="187" class="h-foot">linuxmatters.sh/jive/visualiser</text></g><rect x="0.5" y="0.5" width="839" height="209" rx="14" fill="none" stroke="#e7eaf0" stroke-width="1"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="210" viewBox="0 0 840 210" role="img" aria-label="Jive Visualiser">
+  <title>Jive Visualiser</title>
+  <defs>
+    <clipPath id="hero-clip">
+      <rect x="0.5" y="0.5" width="839" height="209" rx="14"/>
+    </clipPath>
+    <clipPath id="vu-clip">
+      <rect x="588" y="28" width="224" height="154" rx="11"/>
+    </clipPath>
+
+    <linearGradient id="hero-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+
+    <linearGradient id="vu-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#171b24"/>
+      <stop offset="50%" stop-color="#12161f"/>
+      <stop offset="100%" stop-color="#0f1219"/>
+    </linearGradient>
+    <radialGradient id="vu-glow" cx="700" cy="105" r="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF4500" stop-opacity="0.24"/>
+      <stop offset="48%" stop-color="#A40000" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#A40000" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="axis-rail" x1="596" y1="0" x2="804" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8B31D" stop-opacity="0.25"/>
+      <stop offset="12%" stop-color="#F8B31D" stop-opacity="0.92"/>
+      <stop offset="50%" stop-color="#FFD700" stop-opacity="1"/>
+      <stop offset="88%" stop-color="#F8B31D" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#F8B31D" stop-opacity="0.25"/>
+    </linearGradient>
+
+    <linearGradient id="led-core" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A40000"/>
+      <stop offset="18%" stop-color="#C81E1E"/>
+      <stop offset="40%" stop-color="#FF4500"/>
+      <stop offset="64%" stop-color="#FF8C00"/>
+      <stop offset="85%" stop-color="#FEB81E"/>
+      <stop offset="100%" stop-color="#FFD700"/>
+    </linearGradient>
+    <linearGradient id="led-mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A40000"/>
+      <stop offset="24%" stop-color="#C81E1E"/>
+      <stop offset="54%" stop-color="#FF4500"/>
+      <stop offset="82%" stop-color="#FF8C00"/>
+      <stop offset="100%" stop-color="#FEB81E"/>
+    </linearGradient>
+    <linearGradient id="led-edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A40000"/>
+      <stop offset="36%" stop-color="#C81E1E"/>
+      <stop offset="76%" stop-color="#FF4500"/>
+      <stop offset="100%" stop-color="#FF8C00"/>
+    </linearGradient>
+
+    <pattern id="led-dim" x="600" y="0" width="12" height="6" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="8" height="4" rx="1.2" fill="#2a242c" fill-opacity="0.72"/>
+    </pattern>
+    <pattern id="led-mask-pat" x="600" y="0" width="12" height="6" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="8" height="4" rx="1.2" fill="#ffffff"/>
+    </pattern>
+    <mask id="led-mask" maskUnits="userSpaceOnUse" x="600" y="0" width="200" height="58">
+      <rect x="600" y="0" width="200" height="58" fill="url(#led-mask-pat)"/>
+    </mask>
+
+    <linearGradient id="hero-top-taper" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#feb81e" stop-opacity="0"/>
+      <stop offset="8%" stop-color="#feb81e" stop-opacity="0.55"/>
+      <stop offset="92%" stop-color="#feb81e" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#feb81e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hero-glint" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#feb81e" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#feb81e" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#feb81e" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .h-title{font-family:'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-size:30px;font-weight:700;fill:#2d3138;letter-spacing:-0.02em}
+    .h-tag{font-family:'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-size:15.5px;font-weight:400;fill:#373c44}
+    .h-foot{font-family:'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;font-size:12.5px;font-weight:500;fill:#646b79}
+
+    @keyframes hero-glint-move{0%{transform:translateX(-260px);opacity:0}2%{opacity:1}12%{opacity:1}14%,100%{transform:translateX(900px);opacity:0}}
+    .glint{opacity:0;animation:hero-glint-move 19.3s ease-in-out -15.3s infinite}
+
+    @keyframes glow-pulse{0%,100%{opacity:0.72}42%{opacity:1}71%{opacity:0.84}}
+    .vu-glow{animation:glow-pulse 2.31s ease-in-out infinite}
+
+    @keyframes bar-core{
+      0%,100%{transform:scaleY(0.44);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      14%{transform:scaleY(0.94);animation-timing-function:cubic-bezier(0.25,0.65,0.35,1)}
+      34%{transform:scaleY(0.48);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      48%{transform:scaleY(0.82);animation-timing-function:cubic-bezier(0.25,0.65,0.35,1)}
+      68%{transform:scaleY(0.38);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      82%{transform:scaleY(0.68);animation-timing-function:cubic-bezier(0.25,0.65,0.35,1)}
+    }
+    @keyframes peak-core{
+      0%,100%{transform:translateY(34px);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      14%{transform:translateY(57.5px);animation-timing-function:linear}
+      26%{transform:translateY(57px);animation-timing-function:ease-in}
+      38%{transform:translateY(44px);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      48%{transform:translateY(50.5px);animation-timing-function:linear}
+      60%{transform:translateY(49.5px);animation-timing-function:ease-in}
+      72%{transform:translateY(35px);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      82%{transform:translateY(42.5px);animation-timing-function:ease-in}
+    }
+
+    @keyframes bar-upper{
+      0%,100%{transform:scaleY(0.34);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      16%{transform:scaleY(0.86);animation-timing-function:cubic-bezier(0.25,0.65,0.35,1)}
+      36%{transform:scaleY(0.42);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      52%{transform:scaleY(0.72);animation-timing-function:cubic-bezier(0.25,0.65,0.35,1)}
+      72%{transform:scaleY(0.30);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      86%{transform:scaleY(0.58);animation-timing-function:cubic-bezier(0.25,0.65,0.35,1)}
+    }
+    @keyframes peak-upper{
+      0%,100%{transform:translateY(27px);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      16%{transform:translateY(53px);animation-timing-function:linear}
+      28%{transform:translateY(52px);animation-timing-function:ease-in}
+      40%{transform:translateY(38px);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      52%{transform:translateY(44.5px);animation-timing-function:linear}
+      64%{transform:translateY(43.5px);animation-timing-function:ease-in}
+      76%{transform:translateY(29px);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      86%{transform:translateY(36.5px);animation-timing-function:ease-in}
+    }
+
+    @keyframes bar-mid{
+      0%,100%{transform:scaleY(0.26);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      15%{transform:scaleY(0.72);animation-timing-function:cubic-bezier(0.25,0.65,0.35,1)}
+      35%{transform:scaleY(0.34);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      54%{transform:scaleY(0.60);animation-timing-function:cubic-bezier(0.25,0.65,0.35,1)}
+      74%{transform:scaleY(0.22);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      88%{transform:scaleY(0.46);animation-timing-function:cubic-bezier(0.25,0.65,0.35,1)}
+    }
+    @keyframes peak-mid{
+      0%,100%{transform:translateY(21.5px);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      15%{transform:translateY(44.8px);animation-timing-function:linear}
+      27%{transform:translateY(43.8px);animation-timing-function:ease-in}
+      40%{transform:translateY(31px);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      54%{transform:translateY(37.8px);animation-timing-function:linear}
+      65%{transform:translateY(36.8px);animation-timing-function:ease-in}
+      78%{transform:translateY(23.5px);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      88%{transform:translateY(29.5px);animation-timing-function:ease-in}
+    }
+
+    @keyframes bar-shoulder{
+      0%,100%{transform:scaleY(0.18);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      18%{transform:scaleY(0.54);animation-timing-function:cubic-bezier(0.25,0.65,0.35,1)}
+      38%{transform:scaleY(0.24);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      56%{transform:scaleY(0.44);animation-timing-function:cubic-bezier(0.25,0.65,0.35,1)}
+      76%{transform:scaleY(0.15);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      90%{transform:scaleY(0.32);animation-timing-function:cubic-bezier(0.25,0.65,0.35,1)}
+    }
+    @keyframes peak-shoulder{
+      0%,100%{transform:translateY(16px);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      18%{transform:translateY(34.2px);animation-timing-function:linear}
+      30%{transform:translateY(33.2px);animation-timing-function:ease-in}
+      44%{transform:translateY(23px);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      56%{transform:translateY(28.5px);animation-timing-function:linear}
+      68%{transform:translateY(27.5px);animation-timing-function:ease-in}
+      80%{transform:translateY(17.5px);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      90%{transform:translateY(21.5px);animation-timing-function:ease-in}
+    }
+
+    @keyframes bar-edge{
+      0%,100%{transform:scaleY(0.11);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      14%{transform:scaleY(0.38);animation-timing-function:cubic-bezier(0.25,0.65,0.35,1)}
+      34%{transform:scaleY(0.15);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      50%{transform:scaleY(0.30);animation-timing-function:cubic-bezier(0.25,0.65,0.35,1)}
+      70%{transform:scaleY(0.09);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      85%{transform:scaleY(0.23);animation-timing-function:cubic-bezier(0.25,0.65,0.35,1)}
+    }
+    @keyframes peak-edge{
+      0%,100%{transform:translateY(11px);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      14%{transform:translateY(25px);animation-timing-function:linear}
+      26%{transform:translateY(24px);animation-timing-function:ease-in}
+      39%{transform:translateY(16px);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      50%{transform:translateY(20.2px);animation-timing-function:linear}
+      62%{transform:translateY(19.2px);animation-timing-function:ease-in}
+      74%{transform:translateY(12px);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      85%{transform:translateY(16.2px);animation-timing-function:ease-in}
+    }
+
+    @keyframes bar-outer{
+      0%,100%{transform:scaleY(0.09);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      16%{transform:scaleY(0.28);animation-timing-function:cubic-bezier(0.25,0.65,0.35,1)}
+      36%{transform:scaleY(0.12);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      54%{transform:scaleY(0.22);animation-timing-function:cubic-bezier(0.25,0.65,0.35,1)}
+      74%{transform:scaleY(0.08);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      88%{transform:scaleY(0.18);animation-timing-function:cubic-bezier(0.25,0.65,0.35,1)}
+    }
+    @keyframes peak-outer{
+      0%,100%{transform:translateY(9px);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      16%{transform:translateY(19.2px);animation-timing-function:linear}
+      28%{transform:translateY(18.5px);animation-timing-function:ease-in}
+      42%{transform:translateY(12.5px);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      54%{transform:translateY(15.8px);animation-timing-function:linear}
+      66%{transform:translateY(15px);animation-timing-function:ease-in}
+      78%{transform:translateY(10px);animation-timing-function:cubic-bezier(0.18,0.89,0.32,1)}
+      88%{transform:translateY(13.2px);animation-timing-function:ease-in}
+    }
+
+    .b0{transform:scaleY(0.14);animation:bar-outer 1.43s -0.22s infinite}
+    .b1{transform:scaleY(0.22);animation:bar-edge 0.97s -0.68s infinite}
+    .b2{transform:scaleY(0.32);animation:bar-shoulder 1.73s -1.31s infinite}
+    .b3{transform:scaleY(0.42);animation:bar-shoulder 1.13s -0.19s infinite}
+    .b4{transform:scaleY(0.48);animation:bar-mid 2.17s -1.62s infinite}
+    .b5{transform:scaleY(0.70);animation:bar-mid 1.27s -0.44s infinite}
+    .b6{transform:scaleY(0.62);animation:bar-upper 1.89s -1.41s infinite}
+    .b7{transform:scaleY(0.76);animation:bar-upper 1.61s -0.27s infinite}
+    .b8{transform:scaleY(0.90);animation:bar-core 1.37s -0.89s infinite}
+    .b9{transform:scaleY(0.76);animation:bar-upper 1.57s -0.53s infinite}
+    .b10{transform:scaleY(0.62);animation:bar-upper 1.83s -1.17s infinite}
+    .b11{transform:scaleY(0.70);animation:bar-mid 1.31s -0.14s infinite}
+    .b12{transform:scaleY(0.48);animation:bar-mid 2.11s -1.03s infinite}
+    .b13{transform:scaleY(0.42);animation:bar-shoulder 1.19s -0.77s infinite}
+    .b14{transform:scaleY(0.32);animation:bar-shoulder 1.69s -0.36s infinite}
+    .b15{transform:scaleY(0.22);animation:bar-edge 1.03s -0.81s infinite}
+    .b16{transform:scaleY(0.14);animation:bar-outer 1.49s -1.12s infinite}
+
+    .p0{transform:translateY(11.5px);animation:peak-outer 1.43s -0.22s infinite}
+    .p1{transform:translateY(16px);animation:peak-edge 0.97s -0.68s infinite}
+    .p2{transform:translateY(22px);animation:peak-shoulder 1.73s -1.31s infinite}
+    .p3{transform:translateY(27.5px);animation:peak-shoulder 1.13s -0.19s infinite}
+    .p4{transform:translateY(31.5px);animation:peak-mid 2.17s -1.62s infinite}
+    .p5{transform:translateY(44px);animation:peak-mid 1.27s -0.44s infinite}
+    .p6{transform:translateY(39.5px);animation:peak-upper 1.89s -1.41s infinite}
+    .p7{transform:translateY(47.5px);animation:peak-upper 1.61s -0.27s infinite}
+    .p8{transform:translateY(55.5px);animation:peak-core 1.37s -0.89s infinite}
+    .p9{transform:translateY(47.5px);animation:peak-upper 1.57s -0.53s infinite}
+    .p10{transform:translateY(39.5px);animation:peak-upper 1.83s -1.17s infinite}
+    .p11{transform:translateY(44px);animation:peak-mid 1.31s -0.14s infinite}
+    .p12{transform:translateY(31.5px);animation:peak-mid 2.11s -1.03s infinite}
+    .p13{transform:translateY(27.5px);animation:peak-shoulder 1.19s -0.77s infinite}
+    .p14{transform:translateY(22px);animation:peak-shoulder 1.69s -0.36s infinite}
+    .p15{transform:translateY(16px);animation:peak-edge 1.03s -0.81s infinite}
+    .p16{transform:translateY(11.5px);animation:peak-outer 1.49s -1.12s infinite}
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+
+  <g clip-path="url(#hero-clip)">
+    <rect x="0" y="0" width="840" height="210" fill="url(#hero-bg)"/>
+
+    <!-- Recessed outer seat shadow for studio hardware module on light surface -->
+    <rect x="586.5" y="26.5" width="227" height="157" rx="12.5" fill="#f1f3f7" stroke="#dfe3ec" stroke-width="1"/>
+
+    <!-- Studio LED Spectrum Module (dark hardware display bezel) -->
+    <g clip-path="url(#vu-clip)">
+      <rect x="588" y="28" width="224" height="154" fill="url(#vu-bg)"/>
+      <rect class="vu-glow" x="588" y="28" width="224" height="154" fill="url(#vu-glow)"/>
+
+      <!-- Subtle studio meter side ticks -->
+      <g stroke="#394154" stroke-width="1" stroke-linecap="round" opacity="0.65">
+        <line x1="592" y1="53" x2="595" y2="53"/>
+        <line x1="592" y1="77" x2="595" y2="77"/>
+        <line x1="592" y1="133" x2="595" y2="133"/>
+        <line x1="592" y1="157" x2="595" y2="157"/>
+        <line x1="805" y1="53" x2="808" y2="53"/>
+        <line x1="805" y1="77" x2="808" y2="77"/>
+        <line x1="805" y1="133" x2="808" y2="133"/>
+        <line x1="805" y1="157" x2="808" y2="157"/>
+      </g>
+
+      <!-- Upper mirrored spectrum half (radiates UP from y=101) -->
+      <g transform="translate(0, 101) scale(1, -1)">
+        <rect x="600" y="0" width="200" height="58" fill="url(#led-dim)"/>
+        <g mask="url(#led-mask)">
+          <g transform="translate(600, 0)"><rect class="b0" x="0" y="0" width="8" height="58" fill="url(#led-edge)"/></g>
+          <g transform="translate(612, 0)"><rect class="b1" x="0" y="0" width="8" height="58" fill="url(#led-edge)"/></g>
+          <g transform="translate(624, 0)"><rect class="b2" x="0" y="0" width="8" height="58" fill="url(#led-edge)"/></g>
+          <g transform="translate(636, 0)"><rect class="b3" x="0" y="0" width="8" height="58" fill="url(#led-mid)"/></g>
+          <g transform="translate(648, 0)"><rect class="b4" x="0" y="0" width="8" height="58" fill="url(#led-mid)"/></g>
+          <g transform="translate(660, 0)"><rect class="b5" x="0" y="0" width="8" height="58" fill="url(#led-mid)"/></g>
+          <g transform="translate(672, 0)"><rect class="b6" x="0" y="0" width="8" height="58" fill="url(#led-core)"/></g>
+          <g transform="translate(684, 0)"><rect class="b7" x="0" y="0" width="8" height="58" fill="url(#led-core)"/></g>
+          <g transform="translate(696, 0)"><rect class="b8" x="0" y="0" width="8" height="58" fill="url(#led-core)"/></g>
+          <g transform="translate(708, 0)"><rect class="b9" x="0" y="0" width="8" height="58" fill="url(#led-core)"/></g>
+          <g transform="translate(720, 0)"><rect class="b10" x="0" y="0" width="8" height="58" fill="url(#led-core)"/></g>
+          <g transform="translate(732, 0)"><rect class="b11" x="0" y="0" width="8" height="58" fill="url(#led-mid)"/></g>
+          <g transform="translate(744, 0)"><rect class="b12" x="0" y="0" width="8" height="58" fill="url(#led-mid)"/></g>
+          <g transform="translate(756, 0)"><rect class="b13" x="0" y="0" width="8" height="58" fill="url(#led-mid)"/></g>
+          <g transform="translate(768, 0)"><rect class="b14" x="0" y="0" width="8" height="58" fill="url(#led-edge)"/></g>
+          <g transform="translate(780, 0)"><rect class="b15" x="0" y="0" width="8" height="58" fill="url(#led-edge)"/></g>
+          <g transform="translate(792, 0)"><rect class="b16" x="0" y="0" width="8" height="58" fill="url(#led-edge)"/></g>
+        </g>
+        <g>
+          <g transform="translate(600, 0)"><rect class="p0" x="0" y="0" width="8" height="2.4" rx="1" fill="#FEB81E" opacity="0.82"/></g>
+          <g transform="translate(612, 0)"><rect class="p1" x="0" y="0" width="8" height="2.4" rx="1" fill="#FEB81E" opacity="0.88"/></g>
+          <g transform="translate(624, 0)"><rect class="p2" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700" opacity="0.9"/></g>
+          <g transform="translate(636, 0)"><rect class="p3" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700" opacity="0.94"/></g>
+          <g transform="translate(648, 0)"><rect class="p4" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700" opacity="0.96"/></g>
+          <g transform="translate(660, 0)"><rect class="p5" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700" opacity="0.98"/></g>
+          <g transform="translate(672, 0)"><rect class="p6" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700"/></g>
+          <g transform="translate(684, 0)"><rect class="p7" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700"/></g>
+          <g transform="translate(696, 0)"><rect class="p8" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700"/></g>
+          <g transform="translate(708, 0)"><rect class="p9" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700"/></g>
+          <g transform="translate(720, 0)"><rect class="p10" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700"/></g>
+          <g transform="translate(732, 0)"><rect class="p11" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700" opacity="0.98"/></g>
+          <g transform="translate(744, 0)"><rect class="p12" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700" opacity="0.96"/></g>
+          <g transform="translate(756, 0)"><rect class="p13" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700" opacity="0.94"/></g>
+          <g transform="translate(768, 0)"><rect class="p14" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700" opacity="0.9"/></g>
+          <g transform="translate(780, 0)"><rect class="p15" x="0" y="0" width="8" height="2.4" rx="1" fill="#FEB81E" opacity="0.88"/></g>
+          <g transform="translate(792, 0)"><rect class="p16" x="0" y="0" width="8" height="2.4" rx="1" fill="#FEB81E" opacity="0.82"/></g>
+        </g>
+      </g>
+
+      <!-- Lower mirrored spectrum half (radiates DOWN from y=109) -->
+      <g transform="translate(0, 109)">
+        <rect x="600" y="0" width="200" height="58" fill="url(#led-dim)"/>
+        <g mask="url(#led-mask)">
+          <g transform="translate(600, 0)"><rect class="b0" x="0" y="0" width="8" height="58" fill="url(#led-edge)"/></g>
+          <g transform="translate(612, 0)"><rect class="b1" x="0" y="0" width="8" height="58" fill="url(#led-edge)"/></g>
+          <g transform="translate(624, 0)"><rect class="b2" x="0" y="0" width="8" height="58" fill="url(#led-edge)"/></g>
+          <g transform="translate(636, 0)"><rect class="b3" x="0" y="0" width="8" height="58" fill="url(#led-mid)"/></g>
+          <g transform="translate(648, 0)"><rect class="b4" x="0" y="0" width="8" height="58" fill="url(#led-mid)"/></g>
+          <g transform="translate(660, 0)"><rect class="b5" x="0" y="0" width="8" height="58" fill="url(#led-mid)"/></g>
+          <g transform="translate(672, 0)"><rect class="b6" x="0" y="0" width="8" height="58" fill="url(#led-core)"/></g>
+          <g transform="translate(684, 0)"><rect class="b7" x="0" y="0" width="8" height="58" fill="url(#led-core)"/></g>
+          <g transform="translate(696, 0)"><rect class="b8" x="0" y="0" width="8" height="58" fill="url(#led-core)"/></g>
+          <g transform="translate(708, 0)"><rect class="b9" x="0" y="0" width="8" height="58" fill="url(#led-core)"/></g>
+          <g transform="translate(720, 0)"><rect class="b10" x="0" y="0" width="8" height="58" fill="url(#led-core)"/></g>
+          <g transform="translate(732, 0)"><rect class="b11" x="0" y="0" width="8" height="58" fill="url(#led-mid)"/></g>
+          <g transform="translate(744, 0)"><rect class="b12" x="0" y="0" width="8" height="58" fill="url(#led-mid)"/></g>
+          <g transform="translate(756, 0)"><rect class="b13" x="0" y="0" width="8" height="58" fill="url(#led-mid)"/></g>
+          <g transform="translate(768, 0)"><rect class="b14" x="0" y="0" width="8" height="58" fill="url(#led-edge)"/></g>
+          <g transform="translate(780, 0)"><rect class="b15" x="0" y="0" width="8" height="58" fill="url(#led-edge)"/></g>
+          <g transform="translate(792, 0)"><rect class="b16" x="0" y="0" width="8" height="58" fill="url(#led-edge)"/></g>
+        </g>
+        <g>
+          <g transform="translate(600, 0)"><rect class="p0" x="0" y="0" width="8" height="2.4" rx="1" fill="#FEB81E" opacity="0.82"/></g>
+          <g transform="translate(612, 0)"><rect class="p1" x="0" y="0" width="8" height="2.4" rx="1" fill="#FEB81E" opacity="0.88"/></g>
+          <g transform="translate(624, 0)"><rect class="p2" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700" opacity="0.9"/></g>
+          <g transform="translate(636, 0)"><rect class="p3" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700" opacity="0.94"/></g>
+          <g transform="translate(648, 0)"><rect class="p4" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700" opacity="0.96"/></g>
+          <g transform="translate(660, 0)"><rect class="p5" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700" opacity="0.98"/></g>
+          <g transform="translate(672, 0)"><rect class="p6" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700"/></g>
+          <g transform="translate(684, 0)"><rect class="p7" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700"/></g>
+          <g transform="translate(696, 0)"><rect class="p8" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700"/></g>
+          <g transform="translate(708, 0)"><rect class="p9" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700"/></g>
+          <g transform="translate(720, 0)"><rect class="p10" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700"/></g>
+          <g transform="translate(732, 0)"><rect class="p11" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700" opacity="0.98"/></g>
+          <g transform="translate(744, 0)"><rect class="p12" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700" opacity="0.96"/></g>
+          <g transform="translate(756, 0)"><rect class="p13" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700" opacity="0.94"/></g>
+          <g transform="translate(768, 0)"><rect class="p14" x="0" y="0" width="8" height="2.4" rx="1" fill="#FFD700" opacity="0.9"/></g>
+          <g transform="translate(780, 0)"><rect class="p15" x="0" y="0" width="8" height="2.4" rx="1" fill="#FEB81E" opacity="0.88"/></g>
+          <g transform="translate(792, 0)"><rect class="p16" x="0" y="0" width="8" height="2.4" rx="1" fill="#FEB81E" opacity="0.82"/></g>
+        </g>
+      </g>
+
+      <!-- Twin gold framing rails (Jive Visualiser centre axis signature) -->
+      <rect x="596" y="102.25" width="208" height="1.5" rx="0.75" fill="url(#axis-rail)"/>
+      <rect x="596" y="106.25" width="208" height="1.5" rx="0.75" fill="url(#axis-rail)"/>
+      <g stroke="#FEB81E" stroke-width="1.2" stroke-linecap="round" opacity="0.55">
+        <line x1="593.5" y1="101.5" x2="593.5" y2="108.5"/>
+        <line x1="806.5" y1="101.5" x2="806.5" y2="108.5"/>
+      </g>
+    </g>
+    <!-- Studio display bezel border -->
+    <rect x="588.5" y="28.5" width="223" height="153" rx="10.5" fill="none" stroke="#2c3240" stroke-width="1"/>
+    <path d="M 599 29.5 L 801 29.5" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1" stroke-linecap="round"/>
+
+    <!-- Top gold taper and glint -->
+    <path d="M 1 14 A 13 13 0 0 1 14 1 L 826 1 A 13 13 0 0 1 839 14" fill="none" stroke="url(#hero-top-taper)" stroke-width="2.5"/>
+    <rect class="glint" x="0" y="0" width="220" height="3" fill="url(#hero-glint)"/>
+
+    <!-- Left column: brand icon, title, tagline, footer -->
+    <g transform="translate(36, 46)">
+      <svg width="72" height="72" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="i92658ad0-jvis-title">
+        <title id="i92658ad0-jvis-title">jive-visualiser</title>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#240E0B" stroke="#522119" stroke-width="1.5"/>
+        <g id="i92658ad0-tier-crimson" fill="#C81E1E">
+          <rect x="10" y="45" width="7" height="6" rx="1.6"/>
+          <rect x="19.2" y="45" width="7" height="6" rx="1.6"/>
+          <rect x="28.5" y="45" width="7" height="6" rx="1.6"/>
+          <rect x="37.8" y="45" width="7" height="6" rx="1.6"/>
+          <rect x="47" y="45" width="7" height="6" rx="1.6"/>
+        </g>
+        <g id="i92658ad0-tier-red-orange" fill="#FF4500">
+          <rect x="10" y="37" width="7" height="6" rx="1.6"/>
+          <rect x="19.2" y="37" width="7" height="6" rx="1.6"/>
+          <rect x="28.5" y="37" width="7" height="6" rx="1.6"/>
+          <rect x="37.8" y="37" width="7" height="6" rx="1.6"/>
+          <rect x="47" y="37" width="7" height="6" rx="1.6"/>
+        </g>
+        <g id="i92658ad0-tier-orange" fill="#FF8C00">
+          <rect x="19.2" y="29" width="7" height="6" rx="1.6"/>
+          <rect x="28.5" y="29" width="7" height="6" rx="1.6"/>
+          <rect x="37.8" y="29" width="7" height="6" rx="1.6"/>
+        </g>
+        <g id="i92658ad0-tier-gold" fill="#FFA800">
+          <rect x="19.2" y="21" width="7" height="6" rx="1.6"/>
+          <rect x="28.5" y="21" width="7" height="6" rx="1.6"/>
+        </g>
+        <g id="i92658ad0-peak-caps" fill="#FFD700">
+          <rect x="10" y="30.5" width="7" height="3.2" rx="1.4"/>
+          <rect x="19.2" y="14.5" width="7" height="3.2" rx="1.4"/>
+          <rect x="28.5" y="11" width="7" height="3.2" rx="1.4"/>
+          <rect x="37.8" y="22.5" width="7" height="3.2" rx="1.4"/>
+          <rect x="47" y="30.5" width="7" height="3.2" rx="1.4"/>
+        </g>
+      </svg>
+    </g>
+    <text x="128" y="76" class="h-title">Jive Visualiser</text>
+    <text x="128" y="104" class="h-tag">Spin your podcast .wav into a groovy MP4 visualiser with</text>
+    <text x="128" y="126" class="h-tag">spring-driven real-time audio frequencies</text>
+    <text x="36" y="187" class="h-foot">linuxmatters.sh/jive/visualiser</text>
+  </g>
+  <rect x="0.5" y="0.5" width="839" height="209" rx="14" fill="none" stroke="#e7eaf0" stroke-width="1"/>
+</svg>
