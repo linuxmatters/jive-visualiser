@@ -154,14 +154,13 @@ pages:
 social:
   enabled: true
   theme: dark
-  accent: "#C81E1E"
-  background: "#141414"
+  accent: "#feb81e"
   og:
     output: pages/og.png
     include_preview: true
     image: pages/demo-still.png
   readme:
-    header: true
+    header: false
     preferred_links:
       - bluesky
       - mastodon

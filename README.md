@@ -1,8 +1,6 @@
-<!-- tailor:social-header:start -->
 <p align="center">
-  <a href="https://linuxmatters.sh/jive/visualiser/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/linuxmatters/jive-visualiser/social-assets/hero-dark.svg"><img src="https://raw.githubusercontent.com/linuxmatters/jive-visualiser/social-assets/hero-light.svg" alt="Jive Visualiser"></picture></a>
+  <a href="https://linuxmatters.sh/jive/visualiser/"><picture><source media="(prefers-color-scheme: dark)" srcset="pages/hero-dark.svg"><img src="pages/hero-light.svg" alt="Jive Visualiser"></picture></a>
 </p>
-<!-- tailor:social-header:end -->
 
 <!-- tailor:social-links:start -->
 <p align="center">
