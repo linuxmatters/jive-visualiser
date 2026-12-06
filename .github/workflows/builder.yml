@@ -204,7 +204,7 @@ jobs:
   build:
     name: Build ${{ matrix.os }} ${{ matrix.arch }}
     needs: [sentinel]
-    if: always() && needs.sentinel.result == 'success'
+    if: needs.sentinel.result == 'success' && github.event_name != 'pull_request' && github.event_name != 'schedule'
     strategy:
       fail-fast: false
       matrix:
