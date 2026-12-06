@@ -154,7 +154,8 @@ pages:
 social:
   enabled: true
   theme: dark
-  accent: "#feb81e"
+  accent: "#C81E1E"
+  background: "#141414"
   og:
     output: pages/og.png
     include_preview: true

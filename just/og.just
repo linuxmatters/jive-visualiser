@@ -15,7 +15,8 @@ og *args:
     args=(
         --output 'pages/og.png'
         --theme 'dark'
-        --accent '#feb81e'
+        --accent '#C81E1E'
+        --background '#141414'
         --title 'Jive Visualiser'
         --tagline 'Spin your podcast .wav into a groovy MP4 visualiser with spring-driven real-time audio frequencies'
         --footer 'linuxmatters.sh/jive/visualiser'
